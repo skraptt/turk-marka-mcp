@@ -41,7 +41,7 @@ API_YANITI = [
     {"mode": "all", "page": 2, "pages": 2, "pageSize": 3, "total": 5, "data": [
         _bulten("300", "2017-06-12", ("s300", "300 Sayılı Bülten")),      # sayfalar arasında yinelenen kayıt
         _bulten("1-102", "2009-09-14", ("s1", "Marka Bülteni 1-32"), ("s33", "Marka Bülteni 33-45")),
-        _bulten("427-433", "2012-08-17", ("g433", "Marka Gazetesi 433")),  # eski adıyla bülten
+        _bulten("427-433", "2012-08-17", ("g433", "Marka Gazetesi 433")),  # eski tescil gazetesi
         _bulten("boş", "2009-09-14"),                                      # dosyası olmayan kayıt
     ]},
 ]
@@ -67,7 +67,7 @@ def test_plan():
     out = subprocess.run([sys.executable, str(ROOT / "tools" / "dizin_plani.py"), str(liste), "--kip", "tam",
                           "--adet", "9"], capture_output=True, text=True, check=True).stdout
     assert "sg503" not in out and "s503" in out                 # bugünkü Marka Gazetesi plandan çıkar
-    assert "g433" in out                                        # 2016 öncesi "Marka Gazetesi" = bülten
+    assert "g433" not in out                                    # eski Marka Gazetesi de bülten değil
 
 
 def test_dizin_ve_rapor():
