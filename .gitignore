@@ -4,3 +4,5 @@ cikti/
 cikti-*/
 *.pdf
 .DS_Store
+*.egg-info/
+build/

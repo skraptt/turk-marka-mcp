@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "turk-marka-mcp"
+version = "0.1.0"
+description = "Türk marka ön kontrolü: Resmî Marka Bülteni dizininde benzer ibare araması (MCP sunucusu)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["mcp>=1.2"]
+
+[project.scripts]
+turk-marka-mcp = "turk_marka.server:main"
+turk-marka = "turk_marka.__main__:main"
+
+[tool.setuptools]
+packages = ["turk_marka"]
